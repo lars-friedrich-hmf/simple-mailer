@@ -1,0 +1,9 @@
+/vendor/
+/composer.lock
+/.env
+/var/
+.DS_Store
+.idea/
+.phpunit.cache/
+AGENTS.md
+CLAUDE.md

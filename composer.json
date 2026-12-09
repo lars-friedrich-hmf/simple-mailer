@@ -1,0 +1,32 @@
+{
+    "name": "hmforge/simple-mailer",
+    "description": "Kontaktformular-Versand mit Spamschutz für Websites ohne Framework",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "ext-json": "*",
+        "ext-mbstring": "*",
+        "phpmailer/phpmailer": "^7.5"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5",
+        "phpstan/phpstan": "^2.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "HmForge\\SimpleMailer\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "HmForge\\SimpleMailer\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse --no-progress --memory-limit=1G"
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
