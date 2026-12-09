@@ -34,6 +34,28 @@ HmForge\SimpleMailer\Handler::run(dirname(__DIR__, 2), require dirname(__DIR__, 
 Das erste Argument ist der Projektordner. Dort sucht das Paket die `.env` und
 legt `var/` an.
 
+## Auslieferung
+
+`.env` und `var/` entstehen auf dem Server und gehören weder ins Repository
+noch in den Build. Zwei Dinge müssen dafür im Projekt eingerichtet sein:
+
+- **`.gitignore`** des Projekts: `/.env` und `/var/` eintragen.
+- **Deployment:** Löscht die Auslieferung auf dem Server alles, was nicht im
+  Build liegt (rsync mit `--delete`), müssen beide ausgenommen sein. Sonst
+  verschwinden die Zugangsdaten und die Limit-Datei bei der nächsten
+  Auslieferung. Mit dem zentralen Deploy-Workflow in der `deploy.config.json`:
+
+  ```json
+  { "exclude": ["/.env", "/var/"] }
+  ```
+
+  Bei direktem rsync: `--exclude=/.env --exclude=/var/`.
+
+Ausgeliefert werden `public/`, `vendor/` (per `composer install --no-dev
+--optimize-autoloader`) und die `mailer.config.php`. Der Document Root der
+Website zeigt auf `public/`. Der Projektordner muss für PHP beschreibbar sein,
+damit das Paket `var/` anlegen kann.
+
 ## Zugangsdaten (.env)
 
 Vorlage: [`.env.example`](.env.example). Bereits gesetzte Umgebungsvariablen
